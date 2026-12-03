@@ -1280,3 +1280,34 @@ Jitsi-ffmuc-ручная запись (дублировала комнату с 
 Заодно из `subcache-refresh.py` и `sub-mirror.py` убрано переписывание комнаты
 ffmuc -> meet.denuwa.ru: теперь публичная запись должна идти как есть, иначе
 клиент попадал в нашу комнату с чужим ключом.
+
+### Reality на VPS (3 декабря)
+
+Поднят отдельным инбаундом, XHTTP не тронут:
+
+```
+порт      34443 (нетипичный, выбран вручную)
+сеть      tcp + security: reality
+dest      www.samsung.com:443 (SNI www.samsung.com) - маскировка под Samsung
+ключи     /root/reality.env (private/public/shortId/uuid), конфиг
+          /etc/xray-xhttp/config.json, бэкап config.json.bak-reality
+```
+
+Что важно из грабель:
+
+- Порт 8443 занят nginx, Xray из-за этого не стартовал и ронял XHTTP. Порт
+  надо выбирать из свободных (проверять `ss -tlnp`).
+- **dest=www.microsoft.com не работает**: сервер отвечает
+  `REALITY: processed invalid connection`, клиент - `received real certificate`.
+  Замена на www.samsung.com / www.apple.com / dl.google.com сразу дала рабочий
+  туннель. Akamai под microsoft Reality не подходит.
+
+Проверка: клиент vless+reality с pbk/sid зашёл и вышел через VPS
+(`api.ipify.org -> 152.234.218.18`).
+
+Ссылка для приложения:
+
+```
+vless://<uuid>@vps.denuwa.ru:34443?encryption=none&security=reality
+  &sni=www.samsung.com&fp=chrome&pbk=<pub>&sid=<sid>&type=tcp#Reality
+```
