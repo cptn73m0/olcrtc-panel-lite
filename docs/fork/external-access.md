@@ -1219,3 +1219,33 @@ probe_due()    проба не чаще раза в 10 минут (состоя�
 
 Состояние после починки: sub/vps/meet 200, /vpn 404, подписка 3 записи,
 туннель 152.234.218.18 + gstatic 204, Jitsi в комнате.
+
+### ВК отключил анонимные звонки - перешли на Telemost (3 декабря)
+
+Причина смерти ВК-канала:
+
+```
+auth provider rejected: vkcalls: messages.getCallPreview:
+api error 960 (Call requires auth: anonymous calls are disabled)
+```
+
+Это политика ВК: движок больше не может заходить в звонок без авторизованного
+аккаунта. Ни одна ссылка не поможет - проблема не в комнатах.
+
+**Переключение на Telemost (Яндекс):**
+
+```
+inst5 (provider telemost, room 24105890911962)
+  systemctl enable olcrtc-instance@5   -> active, Link connected
+подписка
+  entries: 10 (Telemost) enabled=1, 1 (VK-entry-v2) enabled=0
+  фид: Jitsi-home + rdr2coop + Telemost
+ВК
+  olcrtc-instance@1 остановлен и disabled
+  vk-call-watch.timer остановлен (чтобы не жёг очередь на мёртвых комнатах)
+  три новые ссылки сохранены в очереди на случай, если ВК вернёт анонимные звонки
+```
+
+Грабли: правка `updated_at` через `datetime('now')` даёт формат, который панель
+не парсит (`YYYY-MM-DD HH:MM:SS`), и фид начинает отдавать 500/503. Нужен
+RFC3339: `strftime('%Y-%m-%dT%H:%M:%SZ','now')`.
