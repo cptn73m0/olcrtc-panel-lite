@@ -1311,3 +1311,22 @@ dest      www.samsung.com:443 (SNI www.samsung.com) - маскировка по�
 vless://<uuid>@vps.denuwa.ru:34443?encryption=none&security=reality
   &sni=www.samsung.com&fp=chrome&pbk=<pub>&sid=<sid>&type=tcp#Reality
 ```
+
+### Reality в подписке, маскировка под CDN (3 декабря)
+
+По замечанию «терабайты с самсунга выглядят подозрительно» цель сменили на
+**cdn.jsdelivr.net** - публичный CDN, где большой объём трафика нормален, и он
+нейтрален (в отличие от Google, к которому в РФ особое внимание).
+
+Проверены как рабочие цели: dl.google.com, redirector.gvt1.com,
+cdn.jsdelivr.net, github.com, www.speedtest.net. Выбран jsdelivr.
+
+```
+порт      34443
+dest      cdn.jsdelivr.net:443
+SNI       cdn.jsdelivr.net
+запись   subscription_entries id 12 "Reality-CDN" (raw_uri, enabled=1)
+фид      rdr2coop (XHTTP 443) + Jitsi-public + Reality-CDN
+```
+
+Подписка и зеркало обновлены, обе отдают три записи.
