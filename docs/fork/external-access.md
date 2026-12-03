@@ -1370,3 +1370,25 @@ vless://bbef1df0-c3f9-4b27-a866-1752259e03bc@vps.denuwa.ru:34443
 
 По IPv4 путь идёт через домашний сервер (`reality-fwd.service`, socat
 34443 -> VPS), по IPv6 - напрямую на VPS.
+
+### Чек-ап 3 декабря, вечер
+
+```
+точки      sub 200, vps 200, meet 200, /vpn 404
+DNS        A -> дом, AAAA -> VPS; meet AAAA -> 3ef1 (актуальный префикс)
+подписка   #name: denuwa, rdr2coop + Jitsi-public (Reality убран)
+туннели    XHTTP -> 152.234.218.18, gstatic 204
+           Reality -> 152.234.218.18, gstatic 204
+VPS        caddy, nginx, xray, панель, зеркало, сторож - active
+           inst6 (Jitsi-public) active, живые пиры (2 -> 1)
+           inst10 (домашний Jitsi) active
+           inst1 (ВК) failed и disabled, inst5 (Telemost) выключен
+           диск 50%, память 708/1971 МБ
+дом        caddy, DDNS, subcache, фейловер (both, 157 ok), reality-fwd - active
+           4 контейнера Jitsi running, IPv6 3ef1
+```
+
+Reality на 34443 живёт, в подписке его нет; за 2 часа 13 отказов handshake -
+это попытки приложения, которые мы уже разобрали.
+
+Прибрано: отключён ненужный Telemost-инстанс (5).
