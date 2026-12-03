@@ -1347,3 +1347,26 @@ SNI       cdn.jsdelivr.net
 ```
 
 Зеркало пересобрано тем же способом, содержимое совпадает с кешем (708 байт).
+
+### Reality убран из подписки (3 декабря)
+
+Приложение не проходит Reality-handshake (сервер логирует
+`REALITY: processed invalid connection`), поэтому запись id 12 отключена -
+пусть в списке не висит нерабочая строка.
+
+```
+подписка/#name   denuwa
+записи           rdr2coop (XHTTP 443), Jitsi-public (ffmuc)
+Reality          инбаунд на 34443 жив, ссылка - для Xray-клиентов лично
+```
+
+Ссылка Reality (для v2rayNG/NekoBox/Nekoray):
+
+```
+vless://bbef1df0-c3f9-4b27-a866-1752259e03bc@vps.denuwa.ru:34443
+  ?encryption=none&security=reality&sni=cdn.jsdelivr.net&fp=chrome
+  &pbk=ZWQPW82aSDOXhlMUiKH3tsnDb1qhBYtX9iC25-8Y9mw&sid=0ede50cd&type=tcp#Reality-CDN
+```
+
+По IPv4 путь идёт через домашний сервер (`reality-fwd.service`, socat
+34443 -> VPS), по IPv6 - напрямую на VPS.
